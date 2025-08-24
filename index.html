@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Website Pertama Saya</title>
+</head>
+<body>
+    <h1>azizi</h1>
+    <p>Ini adalah website pertama saya.</p>
+    <p>Nama saya: <b>Azizi</b></p>
+    <a href="https://www.google.com">Klik di sini ke Google</a>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Interaktif dengan Timer</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 { font-size: 40px; }
+        .quiz-box {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+            text-align: left;
+        }
+        .question {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        button {
+            margin-top: 15px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #e65100; }
+        #hasil {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        #timer {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>📘 Quiz Interaktif</h1>
+    <p>Jawab pertanyaan berikut sebelum waktu habis!</p>
+    <div id="timer">⏳ Waktu: 50 detik</div>
+
+    <div class="quiz-box">
+        <!-- Soal 1 -->
+        <div class="question">1. 5 × 3 = ?</div>
+        <label><input type="radio" name="q1" value="10"> 10</label>
+        <label><input type="radio" name="q1" value="15"> 15</label>
+        <label><input type="radio" name="q1" value="20"> 20</label>
+
+        <!-- Soal 2 -->
+        <div class="question">2. Ibukota Indonesia adalah?</div>
+        <label><input type="radio" name="q2" value="Jakarta"> Jakarta</label>
+        <label><input type="radio" name="q2" value="Bandung"> Bandung</label>
+        <label><input type="radio" name="q2" value="Surabaya"> Surabaya</label>
+
+        <!-- Soal 3 -->
+        <div class="question">3. Bahasa pemrograman untuk membuat website adalah?</div>
+        <label><input type="radio" name="q3" value="Python"> Python</label>
+        <label><input type="radio" name="q3" value="HTML"> HTML</label>
+        <label><input type="radio" name="q3" value="C++"> C++</label>
+
+ 	<!-- Soal 4 -->
+    	<div class="question">4. Kepanjangan dari HTML adalah?</div>
+     	<label><input type="radio" name="q4" value="HighText Machine Language"> HighText Machine Language</label>
+     	<label><input type="radio" name="q4" value="HyperText Markup Language"> HyperText Markup Language</label>
+     	<label><input type="radio" name="q4" value="Hyperlinks and Text Mark Language"> Hyperlinks and Text Mark Language</label>
+
+   	<!-- Soal 5 -->
+    	<div class="question">5. CSS digunakan untuk apa?</div>
+      	<label><input type="radio" name="q5" value="Mengatur tampilan website"> Mengatur tampilan website</label>
+      	<label><input type="radio" name="q5" value="Menyimpan data"> Menyimpan data</label>
+      	<label><input type="radio" name="q5" value="Menghitung angka"> Menghitung angka</label>
+
+        <button id="submit" onclick="cekJawaban()">Kirim Jawaban</button>
+        <div id="hasil"></div>
+    </div>
+
+    <script>
+        let waktu = 50; // detik
+        let timerElement = document.getElementById("timer");
+        let submitButton = document.getElementById("submit");
+        let hitungMundur = setInterval(function() {
+            waktu--;
+            timerElement.innerHTML = "⏳ Waktu: " + waktu + " detik";
+            
+            if (waktu <= 0) {
+                clearInterval(hitungMundur);
+                timerElement.innerHTML = "⏰ Waktu Habis!";
+                submitButton.disabled = true;
+                cekJawaban(); // otomatis cek jawaban
+            }
+        }, 1000);
+
+        function cekJawaban() {
+            let score = 0;
+
+            if (document.querySelector('input[name="q1"]:checked')?.value === "15") score++;
+            if (document.querySelector('input[name="q2"]:checked')?.value === "Jakarta") score++;
+            if (document.querySelector('input[name="q3"]:checked')?.value === "HTML") score++;
+  	    if (document.querySelector('input[name="q4"]:checked')?.value === "HyperText Markup Language") score++;
+	    if (document.querySelector('input[name="q5"]:checked')?.value === "Mengatur tampilan website") score++;
+
+            let hasil = document.getElementById("hasil");
+            hasil.innerHTML = "Kamu benar " + score + " dari 5 soal 🎉";
+
+            if(score === 5){
+                hasil.style.color = "lightgreen";
+            } else {
+                hasil.style.color = "yellow";
+            }
+        }
+    </script>
+</body>
+</html>
+
